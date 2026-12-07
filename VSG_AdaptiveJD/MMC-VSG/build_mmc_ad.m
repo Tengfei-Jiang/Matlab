@@ -1,19 +1,15 @@
 function build_mmc_ad(scheme)
-%BUILD_MMC_AD  在 MMC-VSG 副本模型上插入 J-D 自适应律
+%BUILD_MMC_AD  在 MMC-VSG-Base模型上插入 J-D 自适应律
 %
 %   build_mmc_ad(5)   % 本文方案
 %   build_mmc_ad(1)   % 固定参数基准
 %
-%   只改副本 MMC_30_VSG_AD.slx，不动原始 MMC_30_VSG.slx。
-%
-%   与论文理想源算例的差别：本模型的摇摆方程写作
-%       J*dw/dt = [(P_ref - kf*dw - P_e)/w0] - D*dw
-%   即功率先除 w0 变转矩，故等效惯量为 Jp = J*w0。自适应律内部
-%   按论文口径算 Jp、Dp，输出前除以 w0 转成模型量纲。
+
+
 
 if nargin < 1, scheme = 5; end
 
-d      = 'C:/Users/Lenovo/WorkBuddy/2026-09-18-17-03-29/git/mmc_vsg';
+d      = 'C:/Users/Lenovo/……';   %"MMC_30_VSG_AD"所在的文件夹
 mdlName = 'MMC_30_VSG_AD';
 cd(d); addpath(d);
 fid = fopen([d '/build_ad.log'], 'w', 'n', 'UTF-8');
@@ -21,7 +17,7 @@ fid = fopen([d '/build_ad.log'], 'w', 'n', 'UTF-8');
 try
     % ---------------- 1. 标定参数 ----------------
     w0   = 2*pi*50;
-    Up   = 5470.0;                      % PCC 相电压峰值 V（实测）
+    Up   = 5470.0;                      % PCC 相电压峰值 V
     Xeq  = 0.02033*w0;                  % 等效电抗 ohm
     Kd   = 3*Up*Up/Xeq;                 % 同步功率系数 W/rad
     lam  = 10.0;  z0 = 0.707;  zmax = 1.0;
@@ -36,7 +32,7 @@ try
     P.J0=J0; P.DS0=DS0;
     P.Jmin=0.30*J0; P.Jmax=2.00*J0;
     P.Dmin=0.30*DS0; P.Dmax=2.20*DS0;
-    P.muJ = 13.0*J0;                    % 惯量变化率上限（与论文 muJ/J0 同比例）
+    P.muJ = 13.0*J0;                    % 惯量变化率上限
     P.nu=0.15; P.nb=0.55; P.dzr=0.50; P.dzd=0.00;
     P.tau=0.02; P.db=0.02; P.kpsi=14.0; P.txi=0.04;
     P.lam_floor=1; P.scheme=scheme; P.Ts=2e-4;

@@ -4,7 +4,7 @@ function run_mmc_ad(tag)
 %   run_mmc_ad('fixed')  % 固定参数（scheme=1，需先 build_mmc_ad(1)）
 
 if nargin < 1, tag = 'msca'; end
-d = 'C:/Users/Lenovo/WorkBuddy/2026-09-18-17-03-29/git/mmc_vsg';
+d      = 'C:/Users/Lenovo/……';   %"MMC_30_VSG_AD"所在的文件夹
 cd(d); addpath(d);
 mdlName = 'MMC_30_VSG_AD';
 fid = fopen([d '/run_' tag '.log'], 'w', 'n', 'UTF-8');

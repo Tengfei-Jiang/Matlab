@@ -15,10 +15,9 @@ modular multilevel converter.
 
 | File | Role |
 | --- | --- |
-| `MMC_30_VSG_AD.slx` | Model: 30 submodules per arm, NLM modulation, dq current loop, circulating-current suppression, VSG outer loop with the adaptive law inserted |
+| `MMC_30_VSG_AD.slx` | Model: 22 submodules per arm, NLM modulation, dq current loop, circulating-current suppression, VSG outer loop with the adaptive law inserted |
 | `build_mmc_ad.m` | Regenerates the modified model from a copy of the original; also re-parameterises it (scheme 1 = fixed, 5 = proposed) |
 | `run_mmc_ad.m` | Runs one case, records waveforms, writes `res_<tag>.mat` |
-| `plot_mmc.py` | Produces `fig_mmc_response.png/pdf` and `fig_mmc_internal.png/pdf` |
 | `res_msca.mat`, `res_fixed.mat` | Waveforms of the two cases (already included, so the figures can be replotted without re-simulating) |
 | `fig_mmc_response.*` | Frequency deviation, active power, J, D |
 | `fig_mmc_internal.*` | Capacitor voltage mean, module-to-module spread, circulating current |
@@ -34,8 +33,6 @@ build_mmc_ad(1);  run_mmc_ad('fixed');   % fixed parameters (~11 min)
 Then, from a shell:
 
 ```bash
-python plot_mmc.py
-```
 
 `build_mmc_ad` must be called before each case because it rewrites the model's `InitFcn`
 (which carries the scheme index). Both runs use a 1.0 → 1.1 MW step at t = 1.3 s.

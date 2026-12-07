@@ -1,0 +1,150 @@
+{
+ "table3_alpha": [
+  {
+   "scheme": "Exponential",
+   "J": [
+    1.0502961325072524,
+    1.3571146605741287
+   ],
+   "Dsig": [
+    1.0248395642768933,
+    1.1649526430607078
+   ],
+   "alpha": [
+    0.4999999999999979,
+    0.5000000000000021
+   ],
+   "alpha_median": 0.5,
+   "n": 767
+  },
+  {
+   "scheme": "Arctangent",
+   "J": [
+    1.0501955708819302,
+    1.2272112497506238
+   ],
+   "Dsig": [
+    1.1587096761018632,
+    1.4425387804934258
+   ],
+   "alpha": [
+    1.4448849317352985,
+    7.477750403823405
+   ],
+   "alpha_median": 1.9391428668617356,
+   "n": 728
+  },
+  {
+   "scheme": "Segmented",
+   "J": [
+    0.9448355074828189,
+    1.3251694289244527
+   ],
+   "Dsig": [
+    0.9016362477503531,
+    1.0166872589864473
+   ],
+   "alpha": [
+    -0.3677772067224412,
+    -0.29165075182832184
+   ],
+   "alpha_median": -0.3405272616496728,
+   "n": 1365
+  },
+  {
+   "scheme": "MSCA",
+   "J": [
+    0.910525254280669,
+    1.3104250891273994
+   ],
+   "Dsig": [
+    1.0072410697419407,
+    1.3104250891273992
+   ],
+   "alpha": [
+    -0.14059500909465403,
+    1.0000000000000042
+   ],
+   "alpha_median": 1.0,
+   "n": 1765
+  }
+ ],
+ "table8_ablation": [
+  {
+   "config": "Comprehensive plan",
+   "dzd": 0.0,
+   "txi": 0.04,
+   "case2_overshoot": [
+    3.58,
+    1.26
+   ],
+   "case2_settling": [
+    0.42,
+    0.269
+   ],
+   "case1_overshoot": [
+    60.1,
+    28.22
+   ],
+   "case3_J_TV": 5.84,
+   "case3_zeta_viol": 0.0
+  },
+  {
+   "config": "Remove the inertia link of the judgment quantity (τ_ξ = 0)",
+   "dzd": 0.0,
+   "txi": 0.0,
+   "case2_overshoot": [
+    3.31,
+    1.19
+   ],
+   "case2_settling": [
+    0.42,
+    0.292
+   ],
+   "case1_overshoot": [
+    60.52,
+    23.05
+   ],
+   "case3_J_TV": 22.2,
+   "case3_zeta_viol": 15.3
+  },
+  {
+   "config": "Remove the lower bound constraint of λ_min",
+   "dzd": 0.0,
+   "txi": 0.04,
+   "case2_overshoot": [
+    3.77,
+    1.28
+   ],
+   "case2_settling": [
+    0.42,
+    0.251
+   ],
+   "case1_overshoot": [
+    62.99,
+    28.22
+   ],
+   "case3_J_TV": 5.88,
+   "case3_zeta_viol": 0.0
+  },
+  {
+   "config": "Deviation section additional damping ratio uplift Δζ_d = 0.15",
+   "dzd": 0.15,
+   "txi": 0.04,
+   "case2_overshoot": [
+    3.52,
+    1.27
+   ],
+   "case2_settling": [
+    0.421,
+    0.272
+   ],
+   "case1_overshoot": [
+    59.31,
+    28.22
+   ],
+   "case3_J_TV": 5.84,
+   "case3_zeta_viol": 0.0
+  }
+ ]
+}
